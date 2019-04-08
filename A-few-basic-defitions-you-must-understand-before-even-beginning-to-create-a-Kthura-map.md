@@ -22,6 +22,10 @@ Invisible areas. They can be used as markers, or as a place were a story event m
 These are just invisible spots. You can place them anywhere. I use "Exits" mostly as starting points in my map. The position where the hero must start. The name "Exit" came from that they were originally only meant as "teleport exits", but I later decided that since (especially when writing an RPG) it would all be the same thing. Pivots are the same as "exits" only not really marked as such. 
 CSpots (in which the "C" stands for "Customized") are normally pivots, but can also be scripted in the editor to do more with. In my Fairy Tale REVAMPED project I used CSpots, plus scripts for the editor to generate a savespot. 
 
+## Actors
+
+These can (for security reasons), but be put in by the editor. They can spawn on all types of exits (preferably exits), and best is to make your game project do that. They use a special extended class to provide more possibilities to work out as a true actor. Can be used to spawn your heroes, and NPCs (although I'd only do that on NPCs that can walk around. For actors who do not move, I'd recommend to use an obstacle in stead).
+
 
 
 
@@ -33,5 +37,23 @@ The feature was implemented to gain RAM and performance (the tighter the grid th
 # Dominance
 
 This is one of the most important fields to understand. Messing up with Dominance will definitely ruin your map. Now the effects are only visual, yet, its importance cannot be underestimated. The Dominance value will determine the overlapping objects. If two objects collide, the one with the highest dominance value will be seen, and the lower dominance will "disappear" behind the object with higher dominance. The tunnel under the river in the "Subterranean River" in TFTREVAMPED was possible by making the dominance of the water and the other objects very very high, so Jake and Marrilona's dominance would be outranked, and thus the illusion could be created they went through a tunnel under the water. 
+
+# Rotten Object
+
+This can happen easily in Kthura. These are objects (mostly Tiled Areas or zones) of which the set data make it impossible to spot or even edit in the editor. The Rotten Object remover tries to spot and remove them. They do take up RAM, and they can even affect the BlockMap with unexpected behavior, and you simply don't want that.
+
+# Tags
+
+Tags are a way to easily spot objects you really want to be spottable. Exit spots, actors, and zones to which game events are tied when the player enters them are really the kind of objects you want to use this for. A wall without more meaning than just being a wall you can't go through, and floor that has no more function than just being a floor should not be tagged. 
+
+Tags must be unique, so no two objects (in the same layer, as cross-layer this is less of a problem. Heck I use the same tag in multiple layers myself all the time) may have the same tag. 
+
+# Labels
+
+Labels are used to group multiple objects together. I used them most of all to make a room only visible when you enter it and to turn it invisible when you leave. In stead of having to hide all objects, labels help me to make Kthura do it by itself. Labels do not have to be unique, and one object can even have multiple labels (separate them by commas in the label string). I do not recommend to use labels to quickly identify objects. I do think tags are the better choice then.
+
+# Layers
+
+I was never happy about this name, but it has stuck to Kthura ever since it was the first word that came to mind, and now it would only work me into bugs if I changed it. Don't confuse layers with the way TeddyBear and other tile based map editors use the term, or how graphic software use the term, as layers in Kthura have nothing to do with that at all (the dominance system makes it unneeded). In Kthura each layer is a complete independent map and all these are just loaded in once. In my RPG games I used the layer function most of all to make dungeons able to feature multiple rooms that could not conflict each other, but having to load each room separately would be impractical as you would have to load each time the player goes back and forth and that gets annoying after awhile. Layers simply speed that process up. Layers all have a unique name and basically you decide if there is an order in which the player passes through them. 
 
 -- DOCUMENT NOT YET COMPLETE --

@@ -56,4 +56,12 @@ Labels are used to group multiple objects together. I used them most of all to m
 
 I was never happy about this name, but it has stuck to Kthura ever since it was the first word that came to mind, and now it would only work me into bugs if I changed it. Don't confuse layers with the way TeddyBear and other tile based map editors use the term, or how graphic software use the term, as layers in Kthura have nothing to do with that at all (the dominance system makes it unneeded). In Kthura each layer is a complete independent map and all these are just loaded in once. In my RPG games I used the layer function most of all to make dungeons able to feature multiple rooms that could not conflict each other, but having to load each room separately would be impractical as you would have to load each time the player goes back and forth and that gets annoying after awhile. Layers simply speed that process up. Layers all have a unique name and basically you decide if there is an order in which the player passes through them. 
 
+# Rotation
+
+Well, I don't need to explain what rotation is, but I do need to point a few things out about them.
+- Only obstacles will rotate. On other kinds of objects this is by default ignored. Tiled objects will never rotate out of technical issues.
+- Kthura will only store rotations in degrees in its map files. This has to do with Kthura's history in BlitzMax where rotation features were set in degrees, but I think that purely from a designer's perspective degrees will be better also. It has also to do that degrees are easier to store as ints than radians, and this way I could avoid rounding issues.
+  - Files exported to other languages will contain rotation values stored in both radians as degrees. Both numbers should basically represent the same angle. It's the up to you to decide what value suits you best.
+  - Although not supported by the editor the Kthura class for C# has "RotationDegrees" and "RotationRadians" as variables, and both variables will always represent the same value. As a matter of fact, if you assign an angle in degrees to RotationDegrees, C# will immediately calculate the same angle in radians and store the outcome in RotationRadians, and vice versa. If your game needs to turn things around, you can decide yourself what you want to use. Since radians are more common in programming languages, you may wanna go for that, but hey, it's your call.
+
 -- DOCUMENT NOT YET COMPLETE --

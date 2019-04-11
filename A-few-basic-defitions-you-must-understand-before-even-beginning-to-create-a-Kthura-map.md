@@ -64,4 +64,11 @@ Well, I don't need to explain what rotation is, but I do need to point a few thi
   - Files exported to other languages will contain rotation values stored in both radians as degrees. Both numbers should basically represent the same angle. It's the up to you to decide what value suits you best.
   - Although not supported by the editor the Kthura class for C# has "RotationDegrees" and "RotationRadians" as variables, and both variables will always represent the same value. As a matter of fact, if you assign an angle in degrees to RotationDegrees, C# will immediately calculate the same angle in radians and store the outcome in RotationRadians, and vice versa. If your game needs to turn things around, you can decide yourself what you want to use. Since radians are more common in programming languages, you may wanna go for that, but hey, it's your call.
 
+# Origin
+
+This is basically coordinate (0,0). Of course, contrary to a math raster, the higher the y,the lower on the screen.
+Kthura has no official maximum of how high coordinates may be. Basic rule is, the higher the highest x and y are, the more ram the blockmap will take up. Kthura has however not able to use negative coordinates in the blockmap routines, meaning that as soon as either x or y is a negative number, the blockmap will always say the area is blocked. 
+In Kthura any coordinate where either x=0 or y=0 is considered part of the origin. As soon as either x<0 or y<0 we call that in Kthura an UnderOrigin coordinate. For drawing and stuff, that is all fine, but the entire UnderOrigin area will always count as unreachable areas in the BlockMap and any Impassible or ForcePassible settings will be ignored. In order to help you prevent going "UnderOrigin", the Kthura editor will color the UnderOrigin areas red in the editor field. The Editor won't stop you to put something there though.
+Although, I do confess myself guilty, I do consider placing objects UnderOrigin as a kind of a crime, and I do not even advice you to avoid doing it as much as possible, but actually not to do it at all.
+
 -- DOCUMENT NOT YET COMPLETE --

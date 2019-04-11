@@ -83,3 +83,6 @@ for v in each(a) do print(v) end
 ~~~
 - spairs()
 Same as "pairs", but it will sort all the key values. You can also attach an extra function to it for more advanced sorting.
+
+- GenerateKey(prefix)
+This function generates a unique key to use as a tag. Optionally the "prefix" parameter can be set (strings only) in order to create this key. Unique means that (within the current layer) no other object with the same tag exists. (A rebuild of the TagMap will always take place to make sure this is the case. With a faulty TagMap, this function can fail as well).

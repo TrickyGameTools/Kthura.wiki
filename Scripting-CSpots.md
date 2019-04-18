@@ -42,7 +42,8 @@ function CSPOT_SaveSpot_Init()
    -- code here
 end
 
-function CSPOT_SaveSpot_Create(myobject)
+function CSPOT_SaveSpot_Create(myobject,qdata)
+   -- Questions asked during the 'Create' phase will be stored as a table in qdata.
    -- code here
 end
 

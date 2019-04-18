@@ -97,7 +97,7 @@ Returns the name of the currently selected layer. (NO! The Lua API is NOT able t
 Remaps Tags, Labels and the BlockMap. Please note, once an object was created, modified or removed the editor does this automatically, but if any even you may need some extra builds, it's possible.
 
 - Marker(radius,x,y)
-Draws a marker on the editor screen. Markers are just circles with a kind of cross-hair in the middle. For x and y the current scroll position will be calculated in as the position on the map is taken and not of the screen itself. The radius must be an integer from 4 till 500 dividable by 4. For small spots 8 is recommended. These markers are only for your benefit after all, as the player can't see them (it's an editor script after all).
+Draws a marker on the editor screen. Markers are just circles with a kind of cross-hair in the middle. For x and y the current scroll position will be calculated in as the position on the map is taken and not of the screen itself. The radius must be an integer from 4 till 200 dividable by 4. For small spots 8 is recommended. These markers are only for your benefit after all, as the player can't see them (it's an editor script after all).
 
 - Color(r,g,b)
 Sets the drawing color. The values of r,g and b must be an integer from 0 till 255.

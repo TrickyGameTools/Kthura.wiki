@@ -38,19 +38,19 @@ Lua has five callback functions for each CSpot
 
 for the $SaveSpot CSpot that would look like this if all functions are setup (if not setup, Kthura will simply ignore those and use its own basis functions).
 ~~~Lua
-function CSPOT_SaveSpot_Create()
+function CSPOT_SaveSpot_Init()
    -- code here
 end
 
-function CSPOT_Create(myobject)
+function CSPOT_SaveSpot_Create(myobject)
    -- code here
 end
 
-function CSPOT_Show(myobject)
+function CSPOT_SaveSpot_Show(myobject)
    -- code here
 end
 
-function CSPOT_Retag(myobject,oldtag,newtag)
+function CSPOT_SaveSpot_Retag(myobject,oldtag,newtag)
    -- code here
 end
 

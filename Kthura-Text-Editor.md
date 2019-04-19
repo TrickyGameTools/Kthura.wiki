@@ -1,0 +1,5 @@
+The Kthura Text editor is a little tool written in C# with GTK# that allows you to 'hack' directly into a Kthura Map file. Technically Kthura maps are just JCR6 file with two important entries. "Data" and "Objects". Maps created with older versions of Kthura will also have a "Settings" file, which has been deprecated.
+
+Data is a binary based file containing the map's metadata. And object is actually just a text file (in Unix format) in which all object and layer definitions have been put, and the Kthura Text Editor shows this to you.
+
+I will, for the time being not really go into the deep about this, but I need to give you a fair warning. This tool is very very dangerous. There is no protection whatsoever in it to warn or block you against actions that are illegal in Kthura, nor can you see the results until you load the modified map in the editor or in your game. This tool should therefore ONLY BE USED IF YOU FULLY KNOW AND UNDERSTAND WHAT YOU ARE DOING! If you are not sure, leave it be, or use it on test maps only! (Backing up you map, prior to using this tool, is recommended!)

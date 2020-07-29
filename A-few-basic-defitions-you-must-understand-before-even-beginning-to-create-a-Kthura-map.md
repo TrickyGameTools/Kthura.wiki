@@ -7,7 +7,14 @@ Object Types, well, I guess the name implies what it means. The kind of objects.
 
 ## Tiled Area
 
-An area in which the same texture is repeated as far as the bounderies you set for it reach. They are idea for drawing walls and floors.
+An area in which the same texture is repeated as far as the boundaries you set for it reach. They are idea for drawing walls and floors.
+
+## Stretched Area
+
+Similar to a tiled area, with the difference that in a stretched area, the texture is just stretched to fill the entire selected area. Use with care, as ratios between width and length are ignored. It follows the sizes you give, and the texture will be scaled to fit, and that's it.
+
+NOTE: This feature was first implemented in Kthura version 20.07.29 (in the C# edition), so any version or edition predating that (those would be the pure LOVE2D, and the BlitzMax editions) will NOT support this kind of object and likely throw and error if used in game engines using such a version of Kthura. If you are not sure the engine you use supports this feature, better not use it. 
+The BlitzMax edition is for now deprecated (unless somebody else wishes to maintain it... let me know, and as well as the LOVE2D version, so those two will likely never be updated).
 
 ## Obstacles
 

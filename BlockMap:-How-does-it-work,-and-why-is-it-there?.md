@@ -4,19 +4,20 @@ This seems pretty odd for an object based map system, where freedom in pixels is
 1. Performance. Without the blockmap Kthura would have to check all objects at every cycle/frame, for every actor, and that would lead to a massive slowdown. Since the blockmap is only regenerated when the map changes, a lot of speed is being won.
 2. Memory usage. This is most of all where the grid comes in. If I made this pixel based I would need an array of over 1000x1000 slots, which would be 1000x1000 bytes, which is 10,000 bytes, and then we're only speaking of a simple small map, as most maps are bigger and then you easily take up megabytes to gigabytes of RAM, which is NOT what you want. Bringing this down by using a 32x32 grid saves a lot on the RAM.
 
-How is the blockmap generated?
+When is the blockmap generated?
 - When Kthura.automap is set to true (default value), this will happen automatically.
 - If you have a lot of modifications in one go, you can set Kthura.automap to false and then it will stop, if you set it back to true, the mapping will be automated again, but just setting this to true will not remap anything until the next modification is made. All KthuraLayer objects (which is any object layer a Kthura map always has) have the methods "TotalRemap()" which remaps BlockMap, Labels, well, anything, you can also do "RebuildBlockMap()" and then only the blockmap will be rebuild. Easy as pie!
 
-How is the blockmap being generated:
+How is the blockmap being generated?
 - For TiledAreas and Zones it will simply block or unblock all positions the object takes up due to its x,y positions and its width and height.
-- For Obstacles it tries to block or unblock the entire bottom row the obstacle takes up
+- Obstacles will be ignored (older versions may try to act on this, however this has been deprecated. The new editor will not even allow you to put put the required parameters to obstacles anymore).
 - Boundaries are set up, based on how the objects are placed. These will vary. Any spot beyond these boundaries count as blocked.
 - Impassible will render something blocked. ForcePassible will always allow access to a spot even if another object blocks this. Objects marked neither won't influence the BlockMap at all except for setting its outer boundaries.
+- NOTE: When putting both Impassible and ForcePassible on an object (newer editors block the practice off, older ones may still allow this), ForcePassible takes in the libraries I wrote myself priority and will then count, however Kthura is kind of an open format, so I can never guarantee other people will follow suit on this. Best is to never do it).
 
 Notes:
-- When either x<0 or y<0 the BlockMap will always count it as blocked and even ForcePassible won't affect that. The UnderOrigin spots, as I call that. The BlockMap is the main reason why you should avoid going UnderOrigin.
-- Obstacles are a pretty unsafe way to mark a blockmap, and can also cause different results based on the quality of the BlockMap builder used. I recommend to avoid that, and resort to Zones and TiledAreas only.
+- When either x<0 or y<0 the BlockMap will always count it as blocked and even ForcePassible won't affect that. The UnderOrigin spots, as I call that, are always ignored. The BlockMap is the main reason why you should avoid going UnderOrigin.
+- Obstacles are a pretty unsafe way to mark a blockmap, and can also cause different results based on the quality of the BlockMap builder used. I recommend to avoid that, and resort to Zones and TiledAreas only. (That's why I deprecated the practice and new editors won't even allow this. My C++ libraries will even ignore Obstacles completely when it comes to the blockmap).
 - Pivots are ignored.
 - Going off the grid won't matter, the blockmap builder picks this up nicely.
 - The higher the x,y values and (if applicable) their set width and height the further the boundaries will go and the more RAM the blockmap will take up. Keep this properly in mind when designing a map. 

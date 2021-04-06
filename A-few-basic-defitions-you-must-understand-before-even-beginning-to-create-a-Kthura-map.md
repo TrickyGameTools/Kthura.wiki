@@ -16,6 +16,12 @@ Similar to a tiled area, with the difference that in a stretched area, the textu
 NOTE: This feature was first implemented in Kthura version 20.07.29 (in the C# edition), so any version or edition predating that (those would be the pure LOVE2D, and the BlitzMax editions) will NOT support this kind of object and likely throw and error if used in game engines using such a version of Kthura. If you are not sure the engine you use supports this feature, better not use it. 
 The BlitzMax edition is for now deprecated (unless somebody else wishes to maintain it... let me know, and as well as the LOVE2D version, so those two will likely never be updated).
 
+## Rect
+
+Just a rectangle, which you can color and give an alpha channel in any way you want.
+
+NOTE: This feature was first implemented and made official in Kthura version 21.04.06 - Although the C# libraries should support it, the C# editor does not as this was implemented as the C++ version was already on the way, there it is implemented. The BlitzMax and Lua LOVE versions do not supported (and as both are discontinued, I won't implement it anyway. Anyone who wants to take over those two are welcome to do so, as long as the license rules are upheld).
+
 ## Obstacles
 
 Obstacles are basically objects you just place and are shown once. Like one tree or one lamp post. 

@@ -1,3 +1,9 @@
+IMPORTANT NOTE!
+This is for the C# version of Kthura, which has been deprecated, and will be replaced soon (if it hasn't already been replaced by the time you read this). The new engine will get a complete different scripting engine and configuration handler, and then everything below will no longer work.
+
+Be aware of that!
+-----
+
 CSpots are not that complex to understand, in principal, but setting them up right can be a chore.
 
 CSpots can be easily set up by creating a list named "CSpots" in the project file (the file suffixed with .Project.GINI).
